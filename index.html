@@ -1,470 +1,257 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
-  <head>
-    <meta name="robots" content="index, follow">
-<meta name="google-site-verification" content="8y95-NxPB7xUclQmuFQjPc_HhBEQBhi9nHRYhgQOsrc" />  <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#050505" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; img-src 'self' data: https: blob:; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com data:; connect-src 'self' https:; frame-src 'self' https:; child-src 'self' https:; object-src 'none'; base-uri 'self'; form-action 'self' https://wa.me; frame-ancestors 'none'; upgrade-insecure-requests" />
-    <meta http-equiv="X-Content-Type-Options" content="nosniff" />
-    <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin" />
-    <meta http-equiv="Permissions-Policy" content="geolocation=(), microphone=(), camera=()" />
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Silvio DevWeb — Desenvolvedor Front-End Web & Mobile</title>
+  <meta name="description" content="Silvio Cesar — Desenvolvedor Front-End Web & Mobile, Flutter, React e IA aplicada ao desenvolvimento.">
+  <meta property="og:title" content="Silvio DevWeb — Web & Mobile">
+  <meta property="og:description" content="Sites, aplicações web, apps mobile e experiências digitais.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://silviodevweb.com.br">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;800&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <noscript><style>.hyperspeed-intro{display:none!important}</style></noscript>
+</head>
+<body>
+  <div class="hyperspeed-intro" id="hyperspeed-intro" aria-hidden="true">
+    <canvas id="hyperspeed-canvas"></canvas>
+  </div>
+  <a class="skip" href="#main">Pular para o conteúdo</a>
+  <div class="cursor-light" aria-hidden="true"></div>
 
-    <!-- Primary SEO -->
-    <title>Silvio DevWeb — Criação de sites profissionais — Desenvolvedor Front-end & Especialista em IA Aplicada</title>
-    <meta name="description" content="Silvio Cesar — Desenvolvedor Front-end, Designer e especialista em IA aplicada. Criação de sites profissionais, landing pages de alta conversão, e-commerce e automações com IA para empresas de qualquer segmento." />
-    <meta name="keywords" content="desenvolvedor front-end, criação de sites, landing page, e-commerce, IA aplicada, tráfego pago, UI UX, Silvio DevWeb, Cachoeira Bahia" />
-    <meta name="author" content="Silvio Cesar" />
-    <link rel="canonical" href="https://silviodevweb.com.br/" />
-
-    <!-- Open Graph -->
-<meta property="og:type" content="website" />
-<meta property="og:locale" content="pt_BR" />
-<meta property="og:site_name" content="Silvio DevWeb" />
-<meta property="og:title" content="Silvio DevWeb — Criação de sites profissionais" />
-<meta property="og:description" content="Criação de sites profissionais, landing pages de alta conversão e automações com IA. Transformando ideias em experiências digitais." />
-<meta property="og:image" content="https://silviodevweb.com.br/Silviocesar.jpeg" />
-<meta property="og:image:secure_url" content="https://silviodevweb.com.br/Silviocesar.jpeg" />
-<meta property="og:image:type" content="image/jpeg" />
-<meta property="og:image:width" content="1200" />
-<meta property="og:image:height" content="630" />
-<meta property="og:url" content="https://silviodevweb.com.br/" />
-
-<!-- Twitter -->
-<meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Silvio Cesar — Desenvolvedor Front-end & IA Aplicada" />
-<meta name="twitter:description" content="Criação de sites profissionais e automações com IA. Experiências digitais de alto nível." />
-<meta name="twitter:image" content="https://silviodevweb.com.br/Silviocesar.jpeg" />
-
-    <!-- Favicon -->
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="shortcut icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-
-    <!-- Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
-
-    <!-- Swiper -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
-
-    <!-- Styles -->
-    <link rel="stylesheet" href="style.css" />
-
-    <!-- JSON-LD structured data -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Person",
-      "name": "Silvio Cesar",
-      "jobTitle": "Desenvolvedor Front-end | Especialista em IA Aplicada | Designer",
-      "address": { "@type": "PostalAddress", "addressLocality": "Cachoeira", "addressRegion": "BA", "addressCountry": "BR" },
-      "url": "https://silviodevweb.com.br/",
-      "sameAs": ["https://github.com/silvio240", "https://instagram.com/silviodevweb"]
-    }
-    </script>
-  </head>
-
-  <body>
-    <noscript>Ative o JavaScript para viver a experiência completa deste site.</noscript>
-
-    <!-- ============ PRELOADER ============ -->
-    <div class="preloader" id="preloader">
-      <div class="preloader__inner">
-        <div class="preloader__mark">SC</div>
-        <div class="preloader__bar"><span id="preloaderBar"></span></div>
-        <div class="preloader__pct" id="preloaderPct">0%</div>
-      </div>
-    </div>
-
-    <!-- ============ PROGRESS BAR ============ -->
-    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
-
-    <!-- ============ CUSTOM CURSOR ============ -->
-    <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
-    <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
-    <div class="mouse-glow" id="mouseGlow" aria-hidden="true"></div>
-
-    <!-- Ambient background layers -->
-    <canvas id="fx" class="fx-canvas" aria-hidden="true"></canvas>
-    <div class="grid-bg" aria-hidden="true"></div>
-    <div class="orb orb--1" aria-hidden="true"></div>
-    <div class="orb orb--2" aria-hidden="true"></div>
-
-    <!-- ============ NAV ============ -->
-    <header class="nav" id="nav">
-      <a href="#hero" class="nav__brand">
-        <span class="nav__name">Silvio<span>DevWeb</span></span>
-      </a>
-      <nav class="nav__links" id="navLinks">
-        <a href="#sobre" class="nav__link">Sobre</a>
-        <a href="#servicos" class="nav__link">Serviços</a>
-        <a href="#portfolio" class="nav__link">Portfólio</a>
-        <a href="#precos" class="nav__link">Preços</a>
-        <a href="#calculadora" class="nav__link">Orçamento</a>
-        <a href="#contato" class="nav__link">Contato</a>
-      </nav>
-      <a href="#calculadora" class="btn btn--primary nav__cta">Solicitar orçamento</a>
-      <button class="nav__burger" id="navBurger" aria-label="Abrir menu">
-        <span></span><span></span><span></span>
+  <!-- 01 HEADER -->
+  <header class="nav" id="nav">
+    <a href="#top" class="brand">silvio<b>devweb</b><span>.</span></a>
+    <nav aria-label="Principal">
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu de navegação">
+        <span class="nav-toggle-label">Menu</span>
+        <span class="nav-toggle-icon" aria-hidden="true"><span></span><span></span></span>
       </button>
-    </header>
-
-    <!-- ============ HERO ============ -->
-    <section class="hero section" id="hero">
-      <div class="hero__grid">
-        <div class="hero__content">
-          <span class="pill reveal"><i class="fa-solid fa-bolt"></i> Desenvolvedor Web Sênior · Cachoeira — BA</span>
-          <h1 class="hero__title">
-            <span class="line" data-split>Transformando ideias</span>
-            <span class="line" data-split>em <em>experiências</em> digitais</span>
-          </h1>
-          <div class="hero__typed">
-            <span class="hero__typed-prefix">Eu construo</span>
-            <span id="typed" class="grad-text"></span>
-          </div>
-          <p class="hero__desc reveal">Sites profissionais, landing pages de alta conversão, e-commerce e automações com Inteligência Artificial — para empresas de qualquer segmento.</p>
-          <div class="hero__cta reveal">
-            <a href="#calculadora" class="btn btn--primary">Solicitar orçamento <i class="fa-solid fa-arrow-right"></i></a>
-            <a href="#portfolio" class="btn btn--ghost">Ver projetos</a>
-          </div>
-          <div class="hero__stats reveal">
-            <div class="stat"><b data-count="6">0</b><span>Projetos entregues</span></div>
-            <div class="stat"><b data-count="100">0</b><span>% Responsivos</span></div>
-            <div class="stat"><b data-count="9">0</b><span>Serviços digitais</span></div>
-          </div>
+      <div class="menu-panel" id="menu">
+        <div class="menu-panel-head">
+          <p class="mono" id="menu-title">Navegação</p>
+          <p class="mono menu-panel-count">01 — 08</p>
         </div>
-
-        <div class="hero__visual">
-          <div class="hero__photo-wrap" id="heroPhoto">
-            <div class="hero__ring"></div>
-            <div class="hero__ring hero__ring--2"></div>
-            <div class="photo-stack" id="photoStack">
-              <img class="photo active" src="silvio 3.jpeg" alt="Silvio Cesar" />
-              <img class="photo" src="ChatGPT Image 5 de jul. de 2026, 12_12_03.png" alt="Silvio Cesar no computador" />
-              <img class="photo" src="Silviocesar.jpeg" alt="Silvio Cesar no computador" />
-            </div>
-            <div class="float-chip chip--1"><i class="fa-solid fa-code"></i> Front-end</div>
-            <div class="float-chip chip--2"><i class="fa-solid fa-microchip"></i> IA Aplicada</div>
-            <div class="float-chip chip--3"><i class="fa-solid fa-wand-magic-sparkles"></i> UI / UX</div>
-          </div>
-        </div>
-      </div>
-      <a href="#sobre" class="hero__scroll" aria-label="Rolar"><span></span>scroll</a>
-    </section>
-
-    <!-- ============ MARQUEE ============ -->
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee__track">
-        <span>Criação de Sites</span><i>✦</i><span>Landing Pages</span><i>✦</i><span>E-commerce</span><i>✦</i><span>IA Aplicada</span><i>✦</i><span>UI / UX Design</span><i>✦</i><span>Tráfego Pago</span><i>✦</i>
-        <span>Criação de Sites</span><i>✦</i><span>Landing Pages</span><i>✦</i><span>E-commerce</span><i>✦</i><span>IA Aplicada</span><i>✦</i><span>UI / UX Design</span><i>✦</i><span>Tráfego Pago</span><i>✦</i>
-      </div>
-    </div>
-
-    <!-- ============ SOBRE ============ -->
-    <section class="section sobre" id="sobre">
-      <div class="container two-col">
-        <div class="sobre__media reveal">
-          <div class="glass-card sobre__img" data-tilt>
-            <img src="WhatsApp Image 2026-07-05 at 12.35.51.jpeg" alt="Silvio Cesar" />
-            <div class="sobre__badge"><b>20</b><span>anos</span></div>
-          </div>
-        </div>
-        <div class="sobre__text">
-          <span class="eyebrow reveal">Sobre mim</span>
-          <h2 class="reveal">Olá, eu sou o <span class="grad-text">Silvio Cesar</span>.</h2>
-          <p class="reveal">Tenho 20 anos, sou de Cachoeira — Bahia e estou me formando em <strong>Gestão da Tecnologia da Informação</strong>. Trabalho desenvolvendo soluções digitais que unem design, tecnologia e Inteligência Artificial para gerar resultados reais.</p>
-          <p class="reveal">Meu foco é a <strong>criação de sites profissionais</strong>, landing pages de alta conversão, sistemas web, e-commerce e automações com IA — sempre com um padrão visual de alto nível e performance impecável.</p>
-          <div class="skills reveal">
-            <span><i class="fa-solid fa-laptop-code"></i> Front-end</span>
-            <span><i class="fa-solid fa-brain"></i> IA Aplicada</span>
-            <span><i class="fa-solid fa-pen-nib"></i> Designer</span>
-            <span><i class="fa-solid fa-film"></i> Editor de Vídeo</span>
-            <span><i class="fa-solid fa-bullhorn"></i> Tráfego Pago</span>
-          </div>
-          <a href="#contato" class="btn btn--primary reveal">Vamos conversar <i class="fa-solid fa-arrow-right"></i></a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ SERVIÇOS ============ -->
-    <section class="section servicos" id="servicos">
-      <div class="container">
-        <div class="section__head">
-          <span class="eyebrow reveal">Serviços</span>
-          <h2 class="reveal">Tudo o que sua marca precisa <span class="grad-text">online</span></h2>
-          <p class="reveal">Do conceito ao lançamento — soluções digitais completas, com foco absoluto em performance e conversão.</p>
-        </div>
-
-        <div class="service-featured glass-card reveal" data-tilt>
-          <div class="service-featured__tag"><i class="fa-solid fa-star"></i> Principal serviço</div>
-          <div class="service-featured__body">
-            <h3>Criação de Sites Profissionais</h3>
-            <p>Sites rápidos, modernos e de alta conversão, desenvolvidos sob medida para transmitir autoridade e transformar visitantes em clientes. Design personalizado, responsivo, otimizado para SEO e integrado ao WhatsApp.</p>
-            <a href="#calculadora" class="btn btn--primary">Quero meu site <i class="fa-solid fa-arrow-right"></i></a>
-          </div>
-          <div class="service-featured__glow"></div>
-        </div>
-
-        <div class="cards-grid" id="servicesGrid"></div>
-      </div>
-    </section>
-
-    <!-- ============ DIFERENCIAIS ============ -->
-    <section class="section diferenciais" id="diferenciais">
-      <div class="container">
-        <div class="section__head">
-          <span class="eyebrow reveal">Diferenciais</span>
-          <h2 class="reveal">Por que trabalhar <span class="grad-text">comigo</span></h2>
-        </div>
-        <div class="feat-grid" id="featGrid"></div>
-      </div>
-    </section>
-
-    <!-- ============ PORTFÓLIO ============ -->
-    <section class="section portfolio" id="portfolio">
-      <div class="container">
-        <div class="section__head">
-          <span class="eyebrow reveal">Portfólio</span>
-          <h2 class="reveal">Projetos que geram <span class="grad-text">resultado</span></h2>
-          <p class="reveal">Uma seleção de sites desenvolvidos para clientes reais.</p>
-        </div>
-        <div class="portfolio-grid" id="portfolioGrid"></div>
-      </div>
-    </section>
-
-    <!-- ============ PROCESSO ============ -->
-    <section class="section processo" id="processo">
-      <div class="container">
-        <div class="section__head">
-          <span class="eyebrow reveal">Processo</span>
-          <h2 class="reveal">Como eu <span class="grad-text">trabalho</span></h2>
-        </div>
-        <div class="steps" id="stepsGrid"></div>
-      </div>
-    </section>
-
-    <!-- ============ PREÇOS ============ -->
-    <section class="section precos" id="precos">
-      <div class="container">
-        <div class="section__head">
-          <span class="eyebrow reveal">Investimento</span>
-          <h2 class="reveal">Um plano <span class="grad-text">transparente</span></h2>
-          <p class="reveal">Sem letras miúdas. Você sabe exatamente o que está contratando.</p>
-        </div>
-
-        <div class="pricing reveal">
-          <div class="pricing__card glass-card" data-tilt>
-            <div class="pricing__badge">Plano padrão</div>
-            <h3>Criação do Site</h3>
-            <div class="pricing__price"><small>a partir de</small><b>R$ 1.100</b></div>
-            <ul class="pricing__list">
-              <li><i class="fa-solid fa-check"></i> Site completo e personalizado</li>
-              <li><i class="fa-solid fa-check"></i> Domínio <strong>GRÁTIS por 1 ano</strong></li>
-              <li><i class="fa-solid fa-check"></i> Design 100% sob medida</li>
-              <li><i class="fa-solid fa-check"></i> Totalmente responsivo</li>
-              <li><i class="fa-solid fa-check"></i> SEO básico</li>
-              <li><i class="fa-solid fa-check"></i> Integração com WhatsApp</li>
-              <li><i class="fa-solid fa-check"></i> Formulários de contato</li>
-            </ul>
-            <a href="#calculadora" class="btn btn--primary btn--block">Começar meu projeto</a>
-          </div>
-
-          <div class="pricing__side">
-            <div class="glass-card pricing__info">
-              <div class="pricing__info-icon"><i class="fa-solid fa-server"></i></div>
-              <h4>Hospedagem mensal</h4>
-              <p><b>R$ 100 / mês</b> — cobrada durante todo o período em que o site estiver no ar, garantindo servidor rápido, seguro e sempre online.</p>
-            </div>
-            <div class="notice notice--warn">
-              <i class="fa-solid fa-triangle-exclamation"></i>
-              <p><strong>Sobre o domínio:</strong> o domínio é gratuito apenas no primeiro ano. Após esse período, será necessário pagar a renovação anual do domínio, além da continuidade da hospedagem mensal.</p>
-            </div>
-            <div class="notice">
-              <i class="fa-solid fa-circle-info"></i>
-              <p><strong>Atualizações futuras</strong> do site não estão inclusas no valor inicial. São cobradas separadamente conforme a necessidade do cliente.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ CALCULADORA ============ -->
-    <section class="section calc" id="calculadora">
-      <div class="container">
-        <div class="section__head">
-          <span class="eyebrow reveal">Simulador</span>
-          <h2 class="reveal">Calcule seu <span class="grad-text">orçamento</span></h2>
-          <p class="reveal">Monte seu projeto e receba uma estimativa na hora. O botão abre o WhatsApp com tudo preenchido.</p>
-        </div>
-
-        <div class="calc__wrap glass-card reveal">
-          <form class="calc__form" id="calcForm" autocomplete="off">
-            <div class="field">
-              <label>Seu nome</label>
-              <input type="text" id="calcName" placeholder="Ex: João Silva" />
-            </div>
-            <div class="field">
-              <label>Empresa</label>
-              <input type="text" id="calcCompany" placeholder="Nome da empresa (opcional)" />
-            </div>
-
-            <div class="field field--full">
-              <label>Tipo de site</label>
-              <div class="choice">
-                <button type="button" class="choice__btn active" data-price="1100" data-label="Landing Page">Landing Page</button>
-                <button type="button" class="choice__btn" data-price="1800" data-label="Institucional">Institucional</button>
-                <button type="button" class="choice__btn" data-price="3200" data-label="E-commerce">E-commerce</button>
-              </div>
-            </div>
-
-            <div class="field">
-              <label>Quantidade de páginas <span id="pagesVal" class="range-val">1</span></label>
-              <input type="range" id="calcPages" min="1" max="15" value="1" />
-            </div>
-            <div class="field">
-              <label>Urgência de entrega</label>
-              <select id="calcUrgency">
-                <option value="0">Padrão (sem pressa)</option>
-                <option value="350">Rápida (+ R$ 350)</option>
-                <option value="700">Expressa (+ R$ 700)</option>
-              </select>
-            </div>
-
-            <div class="field field--full">
-              <label>Funcionalidades extras</label>
-              <div class="addons">
-                <label class="addon"><input type="checkbox" data-price="600" data-label="Área administrativa" /> <span>Área administrativa</span></label>
-                <label class="addon"><input type="checkbox" data-price="400" data-label="Blog" /> <span>Blog</span></label>
-                <label class="addon"><input type="checkbox" data-price="750" data-label="Sistema de agendamento" /> <span>Agendamento</span></label>
-                <label class="addon"><input type="checkbox" data-price="500" data-label="Integrações" /> <span>Integrações</span></label>
-                <label class="addon"><input type="checkbox" data-price="300" data-label="SEO avançado" /> <span>SEO avançado</span></label>
-                <label class="addon"><input type="checkbox" data-price="800" data-label="Design Premium" /> <span>Design Premium</span></label>
-              </div>
-            </div>
-
-            <div class="field field--full">
-              <label>Observações</label>
-              <textarea id="calcNotes" rows="2" placeholder="Conte um pouco sobre o projeto..."></textarea>
-            </div>
-          </form>
-
-          <aside class="calc__summary">
-            <span class="calc__summary-label">Valor estimado</span>
-            <div class="calc__total" id="calcTotal">R$ 1.100</div>
-            <p class="calc__note">+ hospedagem R$ 100/mês · domínio grátis no 1º ano</p>
-            <button type="button" class="btn btn--primary btn--block" id="calcWhats">
-              <i class="fa-brands fa-whatsapp"></i> Solicitar no WhatsApp
-            </button>
-            <p class="calc__disclaimer">Estimativa inicial. O valor final é confirmado após o briefing.</p>
-          </aside>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ DEPOIMENTOS ============ -->
-    <section class="section depoimentos" id="depoimentos">
-      <div class="container">
-        <div class="section__head">
-          <span class="eyebrow reveal">Depoimentos</span>
-          <h2 class="reveal">O que dizem os <span class="grad-text">clientes</span></h2>
-        </div>
-        <div class="swiper testimonials reveal" id="testimonialsSwiper">
-          <div class="swiper-wrapper" id="testimonialsWrapper"></div>
-          <div class="swiper-pagination"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ FAQ ============ -->
-    <section class="section faq" id="faq">
-      <div class="container narrow">
-        <div class="section__head">
-          <span class="eyebrow reveal">FAQ</span>
-          <h2 class="reveal">Perguntas <span class="grad-text">frequentes</span></h2>
-        </div>
-        <div class="faq-list" id="faqList"></div>
-      </div>
-    </section>
-
-    <!-- ============ CONTATO ============ -->
-    <section class="section contato" id="contato">
-      <div class="container two-col">
-        <div class="contato__info">
-          <span class="eyebrow reveal">Contato</span>
-          <h2 class="reveal">Vamos tirar seu projeto <span class="grad-text">do papel</span></h2>
-          <p class="reveal">Responda o formulário e o WhatsApp abre com sua mensagem pronta. Sem burocracia.</p>
-          <ul class="contato__links reveal">
-            <li><a href="https://wa.me/5598992513797" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> +55 98 99251-3797</a></li>
-            <li><a href="https://instagram.com/silviodevweb" target="_blank" rel="noopener"><i class="fa-brands fa-instagram"></i> @silviodevweb</a></li>
-            <li><a href="https://www.linkedin.com/" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin"></i> Silvio DevWeb</a></li>
-            <li><a href="https://github.com/silvio240" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> github.com/silvio240</a></li>
-            <li><a href="silviocesarvieirafilhov@gmail.com"><i class="fa-solid fa-envelope"></i> silviocesarvieirafilhov@gmail.com</a></li>
+        <ul class="menu-links">
+          <li class="menu-home"><a href="#top"><span class="menu-number" aria-hidden="true">01</span><span>Início</span><span class="menu-arrow" aria-hidden="true">↗</span></a></li>
+          <li><a href="#sobre"><span class="menu-number" aria-hidden="true">02</span><span>Sobre</span><span class="menu-arrow" aria-hidden="true">↗</span></a></li>
+          <li><a href="#stack"><span class="menu-number" aria-hidden="true">03</span><span>Stack</span><span class="menu-arrow" aria-hidden="true">↗</span></a></li>
+          <li><a href="#projetos"><span class="menu-number" aria-hidden="true">04</span><span>Projetos</span><span class="menu-arrow" aria-hidden="true">↗</span></a></li>
+          <li><a href="carrossel.html"><span class="menu-number" aria-hidden="true">05</span><span>Carrossel</span><span class="menu-arrow" aria-hidden="true">↗</span></a></li>
+          <li><a href="#servicos"><span class="menu-number" aria-hidden="true">06</span><span>Serviços</span><span class="menu-arrow" aria-hidden="true">↗</span></a></li>
+          <li><a href="#ia"><span class="menu-number" aria-hidden="true">07</span><span>IA</span><span class="menu-arrow" aria-hidden="true">↗</span></a></li>
+          <li class="menu-contact"><a href="#contato"><span class="menu-number" aria-hidden="true">08</span><span>Contato</span><span class="menu-arrow" aria-hidden="true">↗</span></a></li>
+        </ul>
+        <div class="menu-panel-footer">
+          <p class="mono">Conecte-se</p>
+          <ul class="menu-socials">
+            <li><a href="https://www.instagram.com/silviodevweb" target="_blank" rel="noopener">Instagram ↗</a></li>
+            <li><a href="https://www.linkedin.com/in/silvio-cesar-247051311" target="_blank" rel="noopener">LinkedIn ↗</a></li>
+            <li><a href="https://github.com/silvio240" target="_blank" rel="noopener">GitHub ↗</a></li>
           </ul>
-          <div class="contato__map glass-card reveal">
-            <iframe title="Mapa Cachoeira - BA" src="https://www.google.com/maps?q=Cachoeira,Bahia&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-          </div>
         </div>
+      </div>
+    </nav>
+    <a href="#contato" class="btn btn-sm">Vamos conversar</a>
+  </header>
+  <div class="menu-backdrop" id="menu-backdrop" aria-hidden="true"></div>
 
-        <form class="contato__form glass-card reveal" id="contactForm">
-          <div class="field"><label>Nome</label><input type="text" id="cfName" required /></div>
-          <div class="field"><label>Empresa</label><input type="text" id="cfCompany" /></div>
-          <div class="field"><label>Cidade</label><input type="text" id="cfCity" /></div>
-          <div class="field"><label>Telefone</label><input type="tel" id="cfPhone" /></div>
-          <div class="field field--full"><label>Email</label><input type="email" id="cfEmail" /></div>
-          <div class="field field--full">
-            <label>Tipo do projeto</label>
-            <select id="cfType">
-              <option>Criação de Site</option>
-              <option>Landing Page</option>
-              <option>Loja Virtual / E-commerce</option>
-              <option>Tráfego Pago</option>
-              <option>Design / UI-UX</option>
-              <option>Automação com IA</option>
-              <option>Outro</option>
-            </select>
-          </div>
-          <div class="field field--full"><label>Mensagem</label><textarea id="cfMsg" rows="3"></textarea></div>
-          <button type="submit" class="btn btn--primary btn--block"><i class="fa-brands fa-whatsapp"></i> Enviar pelo WhatsApp</button>
-        </form>
+  <main id="main">
+    <!-- 02 HERO -->
+    <section class="hero" id="top">
+      <div class="hero-liquid liquid-chrome" aria-hidden="true">
+        <canvas id="liquid-chrome"></canvas>
+      </div>
+      <p class="mono tag reveal">[ 01 ] — Web & Mobile Developer</p>
+      <h1 class="hero-title">
+        <span class="line"><span class="split">Transformo</span></span>
+        <span class="line"><span class="split light">ideias em</span></span>
+        <span class="line"><span class="split"><em>produtos</em></span></span>
+        <span class="line"><span class="split light">digitais.</span></span>
+      </h1>
+      <figure class="hero-photo">
+        <img src="foto sem fundo.svg" alt="Silvio Cesar, desenvolvedor" fetchpriority="high">
+        <canvas class="hero-photo-pixels" aria-hidden="true"></canvas>
+      </figure>
+      <div class="hero-copy">
+        <p class="lead reveal">Desenvolvedor <b>Front-End Web & Mobile</b> criando sites, aplicações e apps com HTML, React, Flutter e Firebase.</p>
+        <a href="#projetos" class="btn btn-sm reveal">Conheça meus projetos</a>
+      </div>
+      <div class="hero-foot">
+        <a href="#projetos" class="mono scroll-hint">Role ↓</a>
       </div>
     </section>
 
-    <!-- ============ FOOTER ============ -->
-    <footer class="footer">
-      <div class="container footer__grid">
-        <div class="footer__brand">
-          <p class="footer__tag">Desenvolvedor Front-end · Especialista em IA Aplicada · Designer Digital & UI-UX</p>
-        </div>
-        <div class="footer__nav">
-          <a href="#servicos">Serviços</a>
-          <a href="#portfolio">Portfólio</a>
-          <a href="#precos">Preços</a>
-          <a href="#calculadora">Orçamento</a>
-        </div>
-        <div class="footer__social">
-          <a href="https://wa.me/5598992513797" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
-          <a href="https://instagram.com/silviodevweb" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-          <a href="https://www.linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
-          <a href="https://github.com/silvio240" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
-        </div>
-      </div>
-      <div class="footer__bottom">
-        <span>© <span id="year"></span> Silvio Cesar — SilvioDevWeb. Todos os direitos reservados.</span>
-        <span>Cachoeira · Bahia · Brasil</span>
-      </div>
-    </footer>
+    <!-- 03 SOBRE -->
+    <section class="about" id="sobre">
+      <p class="mono tag">[ 02 ] — Sobre</p>
+      <p class="big-text words">Sou Silvio Cesar. Desenvolvo <b>sites, aplicações web e apps mobile</b> com foco em interface, performance e experiência. Já criei sites para empresas de diversos segmentos e participei do desenvolvimento do <em>app Flutter do Grupo Avigro</em> com Firebase.</p>
+      <dl class="facts">
+        <div class="reveal"><dt class="mono">Web</dt><dd>HTML, CSS, JS, React</dd></div>
+        <div class="reveal"><dt class="mono">Mobile</dt><dd>Flutter, Dart, React Native</dd></div>
+        <div class="reveal"><dt class="mono">Dados</dt><dd>Firebase, Firestore, MySQL</dd></div>
+      </dl>
+    </section>
 
-    <!-- Floating WhatsApp -->
-    <a href="https://wa.me/5598992513797?text=Ol%C3%A1%20Silvio!%20Vim%20pelo%20seu%20site%20e%20quero%20um%20or%C3%A7amento." class="wa-float" target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+    <!-- 04 STACK — grid interativo -->
+    <section class="stack" id="stack">
+      <p class="mono tag">[ 03 ] — Especialidades</p>
+      <h2 class="h2"><span class="light">Ferramentas que</span> domino</h2>
+      <div class="grid-wrap">
+        <canvas id="grid" aria-hidden="true"></canvas>
+        <ul class="stack-list">
+          <li tabindex="0"><span class="mono">01</span>HTML5 · CSS3 · JavaScript</li>
+          <li tabindex="0"><span class="mono">02</span>React · React Native</li>
+          <li tabindex="0"><span class="mono">03</span>Dart · Flutter</li>
+          <li tabindex="0"><span class="mono">04</span>Firebase Auth · Firestore</li>
+          <li tabindex="0"><span class="mono">05</span>MySQL</li>
+          <li tabindex="0"><span class="mono">06</span>UI/UX Design</li>
+          <li tabindex="0"><span class="mono">07</span>IA aplicada</li>
+        </ul>
+      </div>
+    </section>
 
-    <!-- Libs -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/typed.js@2.1.0/dist/typed.umd.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-    <script src="script.js"></script>
-  </body>
+    <!-- 05 PROJETOS — sticky cards -->
+    <section class="projects" id="projetos">
+      <p class="mono tag">[ 04 ] — Projetos</p>
+      <h2 class="h2"><span class="light">Trabalhos</span> selecionados</h2>
+      <div class="cards">
+        <article class="card" style="--i:0">
+          <video src="site da vortic.mp4" width="1898" height="1078" aria-label="Vídeo do site institucional da Vortic" controls preload="metadata" playsinline></video>
+          <div class="card-body">
+            <p class="mono">Web · 2026</p>
+            <h3>Site Institucional Vortic</h3>
+            <p>Desenvolvimento de um site institucional para a Vortic, empresa de consultoria criada pelos alunos do curso de Gestão da Tecnologia da Informação (GTI) da UNIAENE, como parte de um projeto acadêmico de extensão.</p>
+            <ul class="chips mono"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>IA aplicada</li></ul>
+          </div>
+        </article>
+        <article class="card" style="--i:1">
+          <video src="site escola rural de belém.mp4" width="1902" height="1078" aria-label="Vídeo do site da Escola Rural de Belém" controls preload="metadata" playsinline></video>
+          <div class="card-body">
+            <p class="mono">Web · 2026</p>
+            <h3>Escola Rural de Belém</h3>
+            <p>Desenvolvimento de um site institucional para a Escola Rural de Belém, com o objetivo de apresentar a instituição, sua história, estrutura e iniciativas, fortalecendo sua presença digital. O projeto foi desenvolvido como parte de uma consultoria acadêmica de extensão da UNIAENE.</p>
+          </div>
+        </article>
+        <article class="card" style="--i:2">
+          <img src="davi eco turismo.svg" alt="Site da Davi Ecoturismo" loading="lazy">
+          <div class="card-body">
+            <p class="mono">Web · 2024</p>
+            <h3>Davi Ecoturismo</h3>
+            <p>Site institucional de turismo e ecoturismo, com apresentação de passeios nos Lençóis Maranhenses e opção para reservas.</p>
+            <ul class="chips mono"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+            <a href="https://agenciadaviecoturismo.com.br/" target="_blank" rel="noopener" class="link">Ver site ↗</a>
+          </div>
+        </article>
+        <article class="card" style="--i:3">
+          <img src="luxe lençóis travel.svg" alt="Site da Luxe Lençóis Travel" loading="lazy">
+          <div class="card-body">
+            <p class="mono">Web · Turismo</p>
+            <h3>Luxe Lençóis Travel</h3>
+            <p>Site para apresentar experiências e roteiros exclusivos da agência nos Lençóis Maranhenses, com informações sobre passeios e solicitação de orçamento.</p>
+            <a href="https://agencialuxelencoistravel.com.br/" target="_blank" rel="noopener" class="link">Ver site ↗</a>
+          </div>
+        </article>
+        <article class="card" style="--i:4">
+          <img src="vera cruz expedições.svg" alt="Site da Vera Cruz Expedições" loading="lazy">
+          <div class="card-body">
+            <p class="mono">Web · Turismo</p>
+            <h3>Vera Cruz Expedições</h3>
+            <p>Site de expedições e travessias pelos Lençóis Maranhenses, com roteiros personalizados e informações para reservas.</p>
+            <a href="https://agenciaveracruzexpedicoes.com.br/" target="_blank" rel="noopener" class="link">Ver site ↗</a>
+          </div>
+        </article>
+        <article class="card" style="--i:5">
+          <img src="walter guia lençóis.svg" alt="Site Walter Guia Lençóis" loading="lazy">
+          <div class="card-body">
+            <p class="mono">Web · Turismo</p>
+            <h3>Walter Guia Lençóis</h3>
+            <p>Site para apresentar trekking, passeios guiados e experiências nos Lençóis Maranhenses com guias nativos.</p>
+            <a href="https://agenciawalterguialencois.com.br/" target="_blank" rel="noopener" class="link">Ver site ↗</a>
+          </div>
+        </article>
+        <article class="card" style="--i:6">
+          <img src="dr matheus cássio.svg" alt="Site do Dr. Matheus Cássio" loading="lazy">
+          <div class="card-body">
+            <p class="mono">Web · Odontologia</p>
+            <h3>Dr. Matheus Cássio</h3>
+            <p>Site profissional para apresentar o cirurgião-dentista, seus serviços odontológicos e informações de contato.</p>
+            <a href="https://drmatheuscassio.com.br/" target="_blank" rel="noopener" class="link">Ver site ↗</a>
+          </div>
+        </article>
+        <article class="card" style="--i:7">
+          <img src="planet tour lençóis.svg" alt="Site da Planet Lençóis" loading="lazy">
+          <div class="card-body">
+            <p class="mono">Web · Turismo</p>
+            <h3>Planet Lençóis</h3>
+            <p>Site de passeios e experiências nos Lençóis Maranhenses, com roteiros, informações para visitantes e contato para reservas.</p>
+            <a href="https://planetlencois.com.br/" target="_blank" rel="noopener" class="link">Ver site ↗</a>
+          </div>
+        </article>
+        <article class="card" style="--i:8">
+          <img src="galego trekking.svg" alt="Site Galego Trekking" loading="lazy">
+          <div class="card-body">
+            <p class="mono">Web · Turismo</p>
+            <h3>Galego Trekking</h3>
+            <p>Site para apresentar travessias, passeios e experiências autênticas nos Lençóis Maranhenses com guias locais.</p>
+            <a href="https://xn--agnciagalegotrekking-x2b.com.br/" target="_blank" rel="noopener" class="link">Ver site ↗</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 06 SERVIÇOS -->
+    <section class="services" id="servicos">
+      <p class="mono tag">[ 05 ] — Serviços</p>
+      <ol class="service-list">
+        <li class="reveal"><h3>Sites profissionais</h3><p>Institucionais rápidos, responsivos e otimizados para SEO.</p></li>
+        <li class="reveal"><h3>Landing pages</h3><p>Páginas focadas em conversão para campanhas e produtos.</p></li>
+        <li class="reveal"><h3>Aplicações web</h3><p>Interfaces em React com autenticação e banco de dados.</p></li>
+        <li class="reveal"><h3>Apps mobile</h3><p>Aplicativos Android e iOS com Flutter e Firebase.</p></li>
+        <li class="reveal"><h3>UI/UX</h3><p>Design de interfaces claras, bonitas e fáceis de usar.</p></li>
+      </ol>
+    </section>
+
+    <!-- 07 IA -->
+    <section class="ai" id="ia">
+      <p class="mono tag">[ 06 ] — IA aplicada</p>
+      <h2 class="h2 words"><span class="light">Inteligência artificial como</span> <em>acelerador</em> <span class="light">do meu processo.</span></h2>
+      <div class="ai-cols">
+        <p class="reveal">Uso ferramentas de IA para prototipar mais rápido, revisar código, gerar conteúdo e automatizar tarefas repetitivas.</p>
+        <p class="reveal">Também integro recursos de IA prontos, como chatbots e assistentes, em sites e aplicações, quando fazem sentido para o cliente.</p>
+      </div>
+    </section>
+
+    <!-- 08 CONTATO -->
+    <section class="contact" id="contato">
+      <div class="contact-liquid liquid-chrome" aria-hidden="true">
+        <canvas></canvas>
+      </div>
+      <p class="mono tag">[ 07 ] — Contato</p>
+      <h2 class="mega"><span class="light">Tem um</span><br>projeto<em>?</em></h2>
+      <div class="contact-actions">
+        <a class="btn btn-lg magnetic" href="https://wa.me/5598992513797?text=Ol%C3%A1%2C%20vim%20pelo%20seu%20site%21" target="_blank" rel="noopener">Chamar no WhatsApp</a>
+        <a class="link" href="mailto:silviocesarvieirafilhov@gmail.com">silviocesarvieirafilhov@gmail.com</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- 09 FOOTER -->
+  <footer class="footer">
+    <a href="#top" class="brand">silvio<b>devweb</b><span>.</span></a>
+    <ul class="mono">
+      <li><a href="https://www.instagram.com/silviodevweb" target="_blank" rel="noopener">Instagram</a></li>
+      <li><a href="https://www.linkedin.com/in/silvio-cesar-247051311" target="_blank" rel="noopener">LinkedIn</a></li>
+      <li><a href="https://github.com/silvio240" target="_blank" rel="noopener">GitHub</a></li>
+    </ul>
+    <p class="mono">© <span id="year"></span> Silvio Cesar</p>
+  </footer>
+
+  <script src="hyperspeed-intro.js" defer></script>
+  <script src="liquid-chrome.js" defer></script>
+  <script src="main.js" defer></script>
+</body>
 </html>
