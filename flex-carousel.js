@@ -41,6 +41,15 @@
   let lastFrame = 0;
   let pointerId = null;
   let lastPointerX = 0;
+  let animationFrame = 0;
+  let stageVisible = true;
+  let pageVisible = document.visibilityState !== 'hidden';
+
+  function wake() {
+    if (animationFrame || !viewportWidth || !stageVisible || !pageVisible) return;
+    lastFrame = 0;
+    animationFrame = requestAnimationFrame(draw);
+  }
 
   function measure() {
     viewportWidth = stage.clientWidth;
@@ -73,8 +82,8 @@
   }
 
   function draw(now) {
-    requestAnimationFrame(draw);
-    if (!viewportWidth) return;
+    animationFrame = 0;
+    if (!viewportWidth || !stageVisible || !pageVisible) return;
 
     const delta = lastFrame
       ? Math.min((now - lastFrame) / 1000, 0.1)
@@ -120,6 +129,10 @@
         slide.style.filter = 'none';
       }
     });
+
+    if (!reduceMotion && Math.abs(target - current) > 0.01) {
+      animationFrame = requestAnimationFrame(draw);
+    }
   }
 
   stage.addEventListener('wheel', event => {
@@ -128,6 +141,7 @@
       ? event.deltaX
       : event.deltaY;
     target += delta * wheelMultiplier;
+    wake();
   }, { passive: false });
 
   stage.addEventListener('pointerdown', event => {
@@ -143,6 +157,7 @@
     const delta = event.clientX - lastPointerX;
     lastPointerX = event.clientX;
     target -= delta * dragMultiplier;
+    wake();
   });
 
   function finishDrag(event) {
@@ -164,10 +179,22 @@
       event.preventDefault();
       target -= step;
     }
+    wake();
   });
 
-  new ResizeObserver(measure).observe(stage);
+  new ResizeObserver(() => {
+    measure();
+    wake();
+  }).observe(stage);
+  new IntersectionObserver(entries => {
+    stageVisible = entries.some(entry => entry.isIntersecting);
+    wake();
+  }).observe(stage);
+  document.addEventListener('visibilitychange', () => {
+    pageVisible = document.visibilityState !== 'hidden';
+    wake();
+  });
   measure();
   document.getElementById('year').textContent = new Date().getFullYear();
-  requestAnimationFrame(draw);
+  wake();
 })();
