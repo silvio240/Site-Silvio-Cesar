@@ -40,6 +40,7 @@
 
   const finish = () => {
     cancelAnimationFrame(frame);
+    removeEventListener('resize', resize);
     intro.classList.add('is-finished');
     setTimeout(() => intro.remove(), 400);
   };

@@ -1,6 +1,12 @@
 (() => {
   const firstImage = 13;
   const imageCount = 20;
+  const imageModules = import.meta.glob('./assets/carousel/*.webp', {
+    eager: true,
+    query: '?url',
+    import: 'default'
+  });
+  const imageSources = Object.keys(imageModules).sort().map(path => imageModules[path]);
   const baseSlideWidth = 400;
   const baseGap = 40;
   let slideWidth = baseSlideWidth;
@@ -25,7 +31,7 @@
     slide.setAttribute('aria-label', `Imagem ${imageNumber}`);
 
     const image = document.createElement('img');
-    image.src = `imagens do carrosel/${imageNumber}.svg`;
+    image.src = imageSources[index];
     image.alt = `Imagem ${imageNumber} da coleção`;
     image.draggable = false;
     image.loading = index === 0 ? 'eager' : 'lazy';

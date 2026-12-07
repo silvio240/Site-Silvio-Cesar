@@ -11,22 +11,13 @@
   const pixelCanvas = $('.hero-photo-pixels');
   if (portrait && pixelCanvas) {
     const portraitSources = [
-      'foto sem fundo.svg',
-      'foto sem fundo 2.svg',
-      'foto sem fundo 3.svg',
-      'foto sem fundo 4.svg',
-      'foto sem fundo 5.svg'
+      new URL('./assets/portraits/portrait-1.webp', import.meta.url).href,
+      new URL('./assets/portraits/portrait-2.webp', import.meta.url).href,
+      new URL('./assets/portraits/portrait-3.webp', import.meta.url).href,
+      new URL('./assets/portraits/portrait-4.webp', import.meta.url).href,
+      new URL('./assets/portraits/portrait-5.webp', import.meta.url).href
     ];
-    const portraits = portraitSources.map((src, index) => {
-      if (index === 0) return portrait;
-      const image = new Image();
-      image.decoding = 'async';
-      image.addEventListener('error', () => {
-        console.error(`Não foi possível carregar a foto: ${src}`);
-      });
-      image.src = src;
-      return image;
-    });
+    const portraits = [portrait];
     const context = pixelCanvas.getContext('2d');
 
     if (!context) {
@@ -36,6 +27,17 @@
       let isTransitioning = false;
       const transitionDuration = 1700;
       const tileSize = 22;
+      const loadPortrait = index => {
+        if (portraits[index]) return portraits[index];
+        const image = new Image();
+        image.decoding = 'async';
+        image.addEventListener('error', () => {
+          console.error(`Não foi possível carregar a foto: ${portraitSources[index]}`);
+        });
+        image.src = portraitSources[index];
+        portraits[index] = image;
+        return image;
+      };
 
       const fitImage = (image, width, height) => {
         const scale = Math.min(width / image.naturalWidth, height / image.naturalHeight);
@@ -140,6 +142,7 @@
 
           portrait.src = portraitSources[nextIndex];
           currentIndex = nextIndex;
+          loadPortrait((currentIndex + 1) % portraits.length);
           isTransitioning = false;
           $('.hero-photo').classList.remove('is-pixel-transitioning');
           context.clearRect(0, 0, width, height);
@@ -148,15 +151,17 @@
         requestAnimationFrame(animate);
       };
 
+      window.setTimeout(() => loadPortrait(1), 1200);
       window.setInterval(() => {
         if (document.hidden || isTransitioning) return;
         const nextIndex = (currentIndex + 1) % portraits.length;
-        const nextImage = portraits[nextIndex];
+        const nextImage = loadPortrait(nextIndex);
         if (!nextImage.complete || !nextImage.naturalWidth) return;
 
         if (reduce) {
           portrait.src = portraitSources[nextIndex];
           currentIndex = nextIndex;
+          loadPortrait((currentIndex + 1) % portraits.length);
           return;
         }
         transitionTo(nextImage, nextIndex);
