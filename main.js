@@ -142,7 +142,7 @@
 
           portrait.src = portraitSources[nextIndex];
           currentIndex = nextIndex;
-          loadPortrait((currentIndex + 1) % portraits.length);
+          loadPortrait((currentIndex + 1) % portraitSources.length);
           isTransitioning = false;
           $('.hero-photo').classList.remove('is-pixel-transitioning');
           context.clearRect(0, 0, width, height);
@@ -161,7 +161,7 @@
         if (reduce) {
           portrait.src = portraitSources[nextIndex];
           currentIndex = nextIndex;
-          loadPortrait((currentIndex + 1) % portraits.length);
+          loadPortrait((currentIndex + 1) % portraitSources.length);
           return;
         }
         transitionTo(nextImage, nextIndex);
